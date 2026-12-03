@@ -11,18 +11,18 @@
 !define BrandFullNameInternal "Obside"
 !define BrandFullName         "Obside"
 !define CompanyName           "Obside"
-!define URLInfoAbout          "https://obsidebrowser.com"
-!define HelpLink              "https://obsidebrowser.com"
+!define URLInfoAbout          "https://github.com/sl4de0day/obside"
+!define HelpLink              "https://github.com/sl4de0day/obside"
 
 # NOTE: Obside does not build or ship the stub (online) installer. The defines
 # below are retained only so the stub sources still compile; every Mozilla /
 # Firefox endpoint has been replaced with an Obside equivalent so that no
 # third-party branding remains in this file.
-!define URLStubDownloadX86 "https://obsidebrowser.com/download/?os=win&lang=${AB_CD}"
-!define URLStubDownloadAMD64 "https://obsidebrowser.com/download/?os=win64&lang=${AB_CD}"
-!define URLStubDownloadAArch64 "https://obsidebrowser.com/download/?os=win64-aarch64&lang=${AB_CD}"
-!define URLManualDownload "https://obsidebrowser.com/download/"
-!define URLSystemRequirements "https://obsidebrowser.com/"
+!define URLStubDownloadX86 "https://github.com/sl4de0day/obside/releases/latest"
+!define URLStubDownloadAMD64 "https://github.com/sl4de0day/obside/releases/latest"
+!define URLStubDownloadAArch64 "https://github.com/sl4de0day/obside/releases/latest"
+!define URLManualDownload "https://github.com/sl4de0day/obside/releases/latest"
+!define URLSystemRequirements "https://github.com/sl4de0day/obside"
 !define Channel "nightly"
 
 # The installer's certificate name and issuer expected by the stub installer

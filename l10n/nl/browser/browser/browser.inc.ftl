@@ -1,5 +1,11 @@
 identity-allow-site-data = Altijd cookies/gegevens van deze site opslaan
 urlbar-webgl-notification-anchor =
-    .tooltiptext = WebGL-contexten aanmaken beheren
+    .tooltiptext = Beheer de toestemming voor WebGL-contexten
 urlbar-webgl-blocked =
-    .tooltiptext = Je hebt het aanmaken van WebGL-contexten op deze website geblokkeerd.
+    .tooltiptext = U heeft het aanmaken van een WebGL-context op deze website geblokkeerd.
+urlbar-eme-blocked =
+    .tooltiptext = U heeft het afspelen van met DRM beveiligde inhoud op deze website geblokkeerd.
+mullvad-doh-notification-settings-button =
+    .label = Instellingen controleren
+mullvad-doh-notification-body = Mullvad Secure DNS wordt <strong>opgeheven</strong>. Controleer snel uw DNS-instellingen.
+panel-enable-jit = JavaScript JIT inschakelen

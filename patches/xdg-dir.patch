@@ -1,8 +1,10 @@
+Support the new .config profile paths in a somewhat convoluted way, due to legacy reasons
+---
 diff --git a/toolkit/xre/nsXREDirProvider.cpp b/toolkit/xre/nsXREDirProvider.cpp
-index 3cf7073..b1c782a 100644
+index 4cedc64ef4..09d2f166a4 100644
 --- a/toolkit/xre/nsXREDirProvider.cpp
 +++ b/toolkit/xre/nsXREDirProvider.cpp
-@@ -1283,9 +1283,11 @@ nsresult nsXREDirProvider::AppendFromAppData(nsIFile* aFile, bool aIsDotted) {
+@@ -1355,7 +1355,8 @@ nsresult nsXREDirProvider::AppendFromAppData(nsIFile* aFile, bool aIsDotted) {
    // Similar to nsXREDirProvider::AppendProfilePath.
    // TODO: Bug 1990407 - Evaluate if refactoring might be required there in the
    // future?
@@ -10,29 +12,60 @@ index 3cf7073..b1c782a 100644
 +  // Use aIsDotted for a different purpose here, will probably break in the future
 +  if (gAppData->profile && aIsDotted) {
      nsAutoCString profile;
-     profile = gAppData->profile;
+ #  if defined(MOZ_THUNDERBIRD)
+     if (gAppData->profile[0] != '.') {
+@@ -1363,6 +1364,7 @@ nsresult nsXREDirProvider::AppendFromAppData(nsIFile* aFile, bool aIsDotted) {
+     }
+ #  endif
+     profile.Append(gAppData->profile);
 +    profile = "."_ns + nsDependentCString(gAppData->profile);
      MOZ_TRY(aFile->AppendRelativeNativePath(profile));
    } else {
      nsAutoCString vendor;
-@@ -1295,8 +1297,8 @@ nsresult nsXREDirProvider::AppendFromAppData(nsIFile* aFile, bool aIsDotted) {
+@@ -1372,8 +1374,6 @@ nsresult nsXREDirProvider::AppendFromAppData(nsIFile* aFile, bool aIsDotted) {
      ToLowerCase(vendor);
      ToLowerCase(appName);
  
 -    MOZ_TRY(aFile->AppendRelativeNativePath(aIsDotted ? ("."_ns + vendor)
 -                                                      : vendor));
-+    //MOZ_TRY(aFile->AppendRelativeNativePath(aIsDotted ? ("."_ns + vendor)
-+    //                                                  : vendor));
      MOZ_TRY(aFile->AppendRelativeNativePath(appName));
    }
  
-@@ -1435,28 +1437,22 @@ nsresult nsXREDirProvider::GetLegacyOrXDGHomePath(const char* aHomeDir,
+@@ -1410,6 +1410,14 @@ bool nsXREDirProvider::LegacyHomeExists(nsIFile** aFile) {
+   rv = localDir->Exists(&exists);
+   NS_ENSURE_SUCCESS(rv, false);
+ 
++  if (exists) {
++    rv = localDir->AppendNative("profiles.ini"_ns);
++    NS_ENSURE_SUCCESS(rv, false);
++
++    rv = localDir->Exists(&exists);
++    NS_ENSURE_SUCCESS(rv, false);
++  }
++
+   // Give a chance to (3)
+   if (!exists) {
+     nsCOMPtr<nsIFile> userDir;
+@@ -1540,41 +1548,22 @@ nsresult nsXREDirProvider::GetLegacyOrXDGHomePath(const char* aHomeDir,
        return NS_OK;
      }
  
 -    // If the build was made against a specific profile name, MOZ_APP_PROFILE=
 -    // then make sure we respect this and dont move to XDG directory
--    if (gAppData->profile) {
+-    //
+-    // Only do this on Firefox.
+-    //
+-    // For Thunderbird, it always defines MOZ_APP_PROFILE=thunderbird. Hence,
+-    // check if the gAppData->profile value is set to something else, indicating
+-    // of a specific build where legacy needs to be forced, similar to the
+-    // Firefox handling. Both casing are verified to account for systems where
+-    // that matters.
+-    if (gAppData->profile
+-#  if defined(MOZ_THUNDERBIRD)
+-        && strcmp(gAppData->profile, "thunderbird") != 0 &&
+-        strcmp(gAppData->profile, "Thunderbird") != 0
+-#  endif
+-    ) {
 -      MOZ_TRY(NS_NewNativeLocalFile(nsDependentCString(aHomeDir),
 -                                    getter_AddRefs(localDir)));
 -    } else {
@@ -48,7 +81,7 @@ index 3cf7073..b1c782a 100644
  
 +  // The profile root directory needs to exists at that point.
 +  MOZ_TRY(EnsureDirectoryExists(localDir));
-+  
++
    // If required return the parent directory that matches the profile root
    // directory.
    if (aFile) {
@@ -62,4 +95,3 @@ index 3cf7073..b1c782a 100644
    return NS_OK;
  }
  #endif  // defined(MOZ_WIDGET_GTK)
-

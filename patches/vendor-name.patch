@@ -1,8 +1,10 @@
+Have getBrowserInfo return the same values as Firefox does by default, while allowing this to be toggled off for use with certain extensions. Do not print the vendor with --version or --full-version
+---
 diff --git a/toolkit/components/extensions/parent/ext-runtime.js b/toolkit/components/extensions/parent/ext-runtime.js
-index 0d7a3e5..8853dd0 100644
+index 22f03e99a8..65dc2a2ce9 100644
 --- a/toolkit/components/extensions/parent/ext-runtime.js
 +++ b/toolkit/components/extensions/parent/ext-runtime.js
-@@ -333,7 +333,15 @@ this.runtime = class extends ExtensionAPIPersistent {
+@@ -334,7 +334,16 @@ this.runtime = class extends ExtensionAPIPersistent {
  
          getBrowserInfo: function () {
            const { name, vendor, version, appBuildID } = Services.appinfo;
@@ -12,10 +14,35 @@ index 0d7a3e5..8853dd0 100644
 +            true
 +          );
 +
++          const version_display = AppConstants.MOZ_APP_VERSION_DISPLAY;
 +          const info = useFirefoxDefaults
 +            ? { name: "Firefox", vendor: "Mozilla", version, buildID: appBuildID }
-+            : { name, vendor, version, buildID: appBuildID };
++            : { name, vendor, version: version_display, buildID: appBuildID };
 +
            return Promise.resolve(info);
          },
  
+diff --git a/toolkit/xre/nsAppRunner.cpp b/toolkit/xre/nsAppRunner.cpp
+index acd570a672..eb412e98c9 100644
+--- a/toolkit/xre/nsAppRunner.cpp
++++ b/toolkit/xre/nsAppRunner.cpp
+@@ -2266,9 +2266,6 @@ static void DumpHelp() {
+ }
+ 
+ static inline void DumpVersion() {
+-  if (gAppData->vendor && *gAppData->vendor) {
+-    printf("%s ", (const char*)gAppData->vendor);
+-  }
+   printf("%s ", (const char*)gAppData->name);
+ 
+   // Use the displayed version
+@@ -2282,9 +2279,6 @@ static inline void DumpVersion() {
+ }
+ 
+ static inline void DumpFullVersion() {
+-  if (gAppData->vendor && *gAppData->vendor) {
+-    printf("%s ", (const char*)gAppData->vendor);
+-  }
+   printf("%s ", (const char*)gAppData->name);
+ 
+   // Use the displayed version

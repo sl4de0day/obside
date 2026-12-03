@@ -49,3 +49,7 @@ settings/.git
 **/.vscode/
 .DS_Store
 Thumbs.db
+
+# ── Revival çalışma alanı: upstream kaynaklar ve türetilmiş ağaçlar ──
+/_upstream/
+/librewolf-*/

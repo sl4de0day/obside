@@ -15,43 +15,52 @@
 # inert as well.
 --- a/browser/installer/windows/nsis/defines.nsi.in
 +++ b/browser/installer/windows/nsis/defines.nsi.in
-@@ -37,7 +37,7 @@
+@@ -32,7 +32,7 @@
  !define AppRegName            "Firefox"
  !define ToastAumidPrefix      "@MOZ_TOAST_APP_NAME@Toast-"
-
+ 
 -!define BrandProductName      "Firefox"
 +!define BrandProductName      "Obside"
  !ifndef DEV_EDITION
  !define BrandShortName        "@MOZ_APP_DISPLAYNAME@"
  !endif
-@@ -90,7 +90,7 @@
- !define BETA_UPDATE_CHANNEL
- !endif
-
--!define BaseURLStubPing "http://download-stats.mozilla.org/stub"
-+!define BaseURLStubPing "https://obsidebrowser.com/stub"
-
- # ARCH is used when it is necessary to differentiate the x64 registry keys from
- # the x86 registry keys (e.g. the uninstall registry key).
-@@ -152,7 +152,7 @@
- !define APPROXIMATE_REQUIRED_SPACE_MB "145"
-
- # Constants for parts of the telemetry submission URL
--!define TELEMETRY_BASE_URL https://incoming.telemetry.mozilla.org/submit
--!define TELEMETRY_NAMESPACE firefox-installer
-+!define TELEMETRY_BASE_URL https://obsidebrowser.com/submit
-+!define TELEMETRY_NAMESPACE obside-installer
- !define TELEMETRY_INSTALL_PING_VERSION 1
- !define TELEMETRY_INSTALL_PING_DOCTYPE install
-@@ -160,4 +160,4 @@
+@@ -157,4 +157,4 @@ VIAddVersionKey "ProductVersion"  "${AppVersion}"
  !define TELEMETRY_UNINSTALL_PING_NAMESPACE telemetry
  !define TELEMETRY_UNINSTALL_PING_DOCTYPE uninstall
-
+ 
 -!define URLWinPre10NeedsEsr115 https://support.mozilla.org/kb/firefox-users-windows-7-8-and-81-moving-extended-support
-+!define URLWinPre10NeedsEsr115 https://obsidebrowser.com/
++!define URLWinPre10NeedsEsr115 https://github.com/sl4de0day/obside
+--- a/browser/installer/windows/nsis/maintenanceservice_installer.nsi
++++ b/browser/installer/windows/nsis/maintenanceservice_installer.nsi
+@@ -43,14 +43,14 @@ Var BrandFullName
+ !define FallbackKey \
+   "SOFTWARE\Mozilla\MaintenanceService\3932ecacee736d366d6436db0f55bce4"
+ 
+-!define CompanyName "Mozilla Corporation"
++!define CompanyName "Obside"
+ !define BrandFullNameInternal ""
+ 
+ ; The following includes are custom.
+ !include defines.nsi
+ ; We keep defines.nsi defined so that we get other things like
+ ; the version number, but we redefine BrandFullName
+-!define MaintFullName "Mozilla Maintenance Service"
++!define MaintFullName "Obside Maintenance Service"
+ !ifdef BrandFullName
+ !undef BrandFullName
+ !endif
+@@ -198,7 +198,7 @@ Section "MaintenanceService"
+   WriteRegStr HKLM "${MaintUninstallKey}" "DisplayIcon" \
+                    "$INSTDIR\Uninstall.exe,0"
+   WriteRegStr HKLM "${MaintUninstallKey}" "DisplayVersion" "${AppVersion}"
+-  WriteRegStr HKLM "${MaintUninstallKey}" "Publisher" "Mozilla"
++  WriteRegStr HKLM "${MaintUninstallKey}" "Publisher" "Obside"
+   WriteRegStr HKLM "${MaintUninstallKey}" "Comments" "${BrandFullName}"
+   WriteRegDWORD HKLM "${MaintUninstallKey}" "NoModify" 1
+   ${GetSize} "$INSTDIR" "/S=0K" $R2 $R3 $R4
 --- a/browser/installer/windows/nsis/shared.nsh
 +++ b/browser/installer/windows/nsis/shared.nsh
-@@ -701,7 +701,7 @@
+@@ -701,7 +701,7 @@ FunctionEnd
      ${WriteRegStr2} $RegHive "$0" "DisplayName" "${BrandFullNameInternal}$3 (${ARCH} ${AB_CD})" 0
      ${WriteRegStr2} $RegHive "$0" "HelpLink" "${HelpLink}" 0
      ${WriteRegStr2} $RegHive "$0" "InstallLocation" "$8" 0
@@ -60,67 +69,56 @@
      ${WriteRegStr2} $RegHive "$0" "UninstallString" "$\"$8\uninstall\helper.exe$\"" 0
      DeleteRegValue SHCTX "$0" "URLInfoAbout"
  ; Don't add URLUpdateInfo which is the release notes url except for the release
---- a/browser/installer/windows/nsis/uninstaller.nsi
-+++ b/browser/installer/windows/nsis/uninstaller.nsi
-@@ -150,10 +150,10 @@
- !endif
- ShowUnInstDetails nevershow
-
--!define URLUninstallSurvey "https://qsurvey.mozilla.com/s3/FF-Desktop-Post-Uninstall?channel=${UpdateChannel}&version=${AppVersion}&osversion="
-+!define URLUninstallSurvey "https://obsidebrowser.com/uninstall/?channel=${UpdateChannel}&version=${AppVersion}&osversion="
-
- ; Support for the profile refresh feature
--!define URLProfileRefreshHelp "https://support.mozilla.org/kb/refresh-firefox-reset-add-ons-and-settings"
-+!define URLProfileRefreshHelp "https://obsidebrowser.com/"
-
- ; Arguments to add to the command line when launching FileMainEXE for profile refresh
- !define ArgsProfileRefresh "-reset-profile -migration -uninstaller-profile-refresh"
 --- a/browser/installer/windows/nsis/stub.nsh
 +++ b/browser/installer/windows/nsis/stub.nsh
-@@ -263,11 +263,11 @@
+@@ -248,11 +248,11 @@ Var ArchToInstall
  !undef URLStubDownloadX86
  !undef URLStubDownloadAMD64
  !undef URLStubDownloadAArch64
 -!define URLStubDownloadX86 "https://download.mozilla.org/?os=win&lang=${AB_CD}&product=firefox-beta-latest"
 -!define URLStubDownloadAMD64 "https://download.mozilla.org/?os=win64&lang=${AB_CD}&product=firefox-beta-latest"
 -!define URLStubDownloadAArch64 "https://download.mozilla.org/?os=win64-aarch64&lang=${AB_CD}&product=firefox-beta-latest"
-+!define URLStubDownloadX86 "https://obsidebrowser.com/download/?os=win&lang=${AB_CD}"
-+!define URLStubDownloadAMD64 "https://obsidebrowser.com/download/?os=win64&lang=${AB_CD}"
-+!define URLStubDownloadAArch64 "https://obsidebrowser.com/download/?os=win64-aarch64&lang=${AB_CD}"
++!define URLStubDownloadX86 "https://github.com/sl4de0day/obside/releases/latest"
++!define URLStubDownloadAMD64 "https://github.com/sl4de0day/obside/releases/latest"
++!define URLStubDownloadAArch64 "https://github.com/sl4de0day/obside/releases/latest"
  !undef URLManualDownload
 -!define URLManualDownload "https://www.mozilla.org/${AB_CD}/firefox/installer-help/?channel=beta&installer_lang=${AB_CD}"
-+!define URLManualDownload "https://obsidebrowser.com/download/"
++!define URLManualDownload "https://github.com/sl4de0day/obside/releases/latest"
  !undef Channel
  !define Channel "beta"
  !endif
-@@ -1574,7 +1574,7 @@
+@@ -1219,7 +1219,7 @@ Function GetLatestReleasedVersion
    Push $6 ; This is our response timeout counter
-
+ 
    InetBgDL::Get /RESET /END
 -  InetBgDL::Get "https://product-details.mozilla.org/1.0/firefox_versions.json" \
-+  InetBgDL::Get "https://obsidebrowser.com/1.0/versions.json" \
++  InetBgDL::Get "https://github.com/sl4de0day/obside/releases/latest/download/versions.json" \
                  "$PLUGINSDIR\firefox_versions.json" \
                  /CONNECTTIMEOUT 120 /RECEIVETIMEOUT 120 /END
-
---- a/browser/installer/windows/nsis/maintenanceservice_installer.nsi
-+++ b/browser/installer/windows/nsis/maintenanceservice_installer.nsi
-@@ -44,5 +44,5 @@
-   "SOFTWARE\Mozilla\MaintenanceService\3932ecacee736d366d6436db0f55bce4"
-
--!define CompanyName "Mozilla Corporation"
-+!define CompanyName "Obside"
- !define BrandFullNameInternal ""
-
-@@ -52,3 +52,3 @@
- ; the version number, but we redefine BrandFullName
--!define MaintFullName "Mozilla Maintenance Service"
-+!define MaintFullName "Obside Maintenance Service"
- !ifdef BrandFullName
-@@ -198,7 +198,7 @@
-   WriteRegStr HKLM "${MaintUninstallKey}" "DisplayIcon" \
-                    "$INSTDIR\Uninstall.exe,0"
-   WriteRegStr HKLM "${MaintUninstallKey}" "DisplayVersion" "${AppVersion}"
--  WriteRegStr HKLM "${MaintUninstallKey}" "Publisher" "Mozilla"
-+  WriteRegStr HKLM "${MaintUninstallKey}" "Publisher" "Obside"
-   WriteRegStr HKLM "${MaintUninstallKey}" "Comments" "${BrandFullName}"
-   WriteRegDWORD HKLM "${MaintUninstallKey}" "NoModify" 1
+ 
+--- a/browser/installer/windows/nsis/uninstaller.nsi
++++ b/browser/installer/windows/nsis/uninstaller.nsi
+@@ -150,10 +150,10 @@ OutFile "helper.exe"
+ !endif
+ ShowUnInstDetails nevershow
+ 
+-!define URLUninstallSurvey "https://qsurvey.mozilla.com/s3/FF-Desktop-Post-Uninstall?channel=${UpdateChannel}&version=${AppVersion}&osversion="
++!define URLUninstallSurvey "https://github.com/sl4de0day/obside"
+ 
+ ; Support for the profile refresh feature
+-!define URLProfileRefreshHelp "https://support.mozilla.org/kb/refresh-firefox-reset-add-ons-and-settings"
++!define URLProfileRefreshHelp "https://github.com/sl4de0day/obside"
+ 
+ ; Arguments to add to the command line when launching FileMainEXE for profile refresh
+ !define ArgsProfileRefresh "-reset-profile -migration -uninstaller-profile-refresh"
+@@ -199,10 +199,6 @@ UninstPage custom un.preConfirm
+ !insertmacro MUI_UNPAGE_INSTFILES
+ 
+ ; Finish Page
+-!define MUI_FINISHPAGE_SHOWREADME
+-!define MUI_FINISHPAGE_SHOWREADME_NOTCHECKED
+-!define MUI_FINISHPAGE_SHOWREADME_TEXT $(UN_SURVEY_CHECKBOX_LABEL)
+-!define MUI_FINISHPAGE_SHOWREADME_FUNCTION un.Survey
+ !define MUI_PAGE_CUSTOMFUNCTION_PRE un.preFinish
+ !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.showFinish
+ !insertmacro MUI_UNPAGE_FINISH

@@ -1,12 +1,7 @@
-# LibreWolf msix.patch
-#
-# Author:        Malte Jürgens <maltejur@dismail.de>
-# Description:   Allows us to build a msix for the Microsoft Store
-# Last Updated:  2025-05-27
-# License:       MPL 2.0
-
+Allows us to build a msix for the Microsoft Store
+---
 diff --git a/browser/installer/windows/msix/AppxManifest.xml.in b/browser/installer/windows/msix/AppxManifest.xml.in
-index b81a73518a..3e58515c5d 100644
+index 9bb91330f6..1d63becb50 100644
 --- a/browser/installer/windows/msix/AppxManifest.xml.in
 +++ b/browser/installer/windows/msix/AppxManifest.xml.in
 @@ -30,13 +30,14 @@
@@ -25,11 +20,10 @@ index b81a73518a..3e58515c5d 100644
          <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square310x310Logo="Assets\LargeTile.png" Square71x71Logo="Assets\SmallTile.png">
            <uap:ShowNameOnTiles>
              <uap:ShowOn Tile="square150x150Logo"/>
-@@ -119,20 +120,4 @@
-       </Extensions>
-     </Application>
-   </Applications>
--  <Extensions>
+@@ -138,19 +139,5 @@
+                           ThreadingModel="MTA" />
+       </InProcessServer>
+     </Extension>
 -    <!-- These COM registrations allow Windows/MSAA to access Firefox accessibility features. -->
 -    <com:Extension Category="windows.comInterface">
 -      <com:ComInterface>
@@ -44,13 +38,13 @@ index b81a73518a..3e58515c5d 100644
 -                       ProxyStubClsid="1814ceeb-49e2-407f-af99-fa755a7d2607" />
 -      </com:ComInterface>
 -    </com:Extension>
--  </Extensions>
+   </Extensions>
  </Package>
 diff --git a/python/mozbuild/mozbuild/mach_commands.py b/python/mozbuild/mozbuild/mach_commands.py
-index 58702a0734..08d7862509 100644
+index fb1e93548e..150d1d8f5a 100644
 --- a/python/mozbuild/mozbuild/mach_commands.py
 +++ b/python/mozbuild/mozbuild/mach_commands.py
-@@ -3003,7 +3003,7 @@ def repackage_msi(
+@@ -3432,7 +3432,7 @@ def repackage_msi(
  @CommandArgument(
      "--vendor",
      type=str,
@@ -59,7 +53,7 @@ index 58702a0734..08d7862509 100644
      required=False,
      help="The vendor to use in the Package/Identity/Name string to use in the App Manifest."
      + " Defaults to 'Mozilla'.",
-@@ -3162,7 +3162,7 @@ def repackage_msix(
+@@ -3590,7 +3590,7 @@ def repackage_msix(
          command_context.topsrcdir,
          channel=channel,
          arch=arch,
@@ -69,7 +63,7 @@ index 58702a0734..08d7862509 100644
          publisher=publisher,
          publisher_display_name=publisher_display_name,
 diff --git a/python/mozbuild/mozbuild/repackaging/msix.py b/python/mozbuild/mozbuild/repackaging/msix.py
-index 133944f06f..81c9ab2465 100644
+index 47a067c4c1..d516df8250 100644
 --- a/python/mozbuild/mozbuild/repackaging/msix.py
 +++ b/python/mozbuild/mozbuild/repackaging/msix.py
 @@ -106,68 +106,19 @@ def get_embedded_version(version, buildid):

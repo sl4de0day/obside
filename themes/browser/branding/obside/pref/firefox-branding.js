@@ -13,14 +13,14 @@ pref("app.update.interval", 7200); // 2 hours
 pref("app.update.promptWaitTime", 43200);
 // URL user can browse to manually if for some reason all update installation
 // attempts fail.
-pref("app.update.url.manual", "https://obsidebrowser.com");
+pref("app.update.url.manual", "https://github.com/sl4de0day/obside");
 // A default value for the "More information about this update" link
 // supplied in the "An update is available" page of the update wizard.
-pref("app.update.url.details", "https://obsidebrowser.com");
+pref("app.update.url.details", "https://github.com/sl4de0day/obside");
 
-pref("app.releaseNotesURL", "https://obsidebrowser.com");
-pref("app.releaseNotesURL.aboutDialog", "https://obsidebrowser.com");
-pref("app.releaseNotesURL.prompt", "https://obsidebrowser.com");
+pref("app.releaseNotesURL", "https://github.com/sl4de0day/obside");
+pref("app.releaseNotesURL.aboutDialog", "https://github.com/sl4de0day/obside");
+pref("app.releaseNotesURL.prompt", "https://github.com/sl4de0day/obside");
 
 // The number of days a binary is permitted to be old
 // without checking for an update.  This assumes that
