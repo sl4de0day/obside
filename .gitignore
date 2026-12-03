@@ -1,0 +1,5 @@
+/_upstream/
+/librewolf-*/
+/obj-*/
+*.orig
+*.rej
