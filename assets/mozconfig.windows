@@ -20,7 +20,7 @@ ac_add_options --with-app-basename=Obside
 ac_add_options --with-distribution-id='com.obsidebrowser'
 ac_add_options --with-branding=browser/branding/obside
 
-ac_add_options --with-l10n-base=$PWD/lw/l10n
+ac_add_options --with-l10n-base=@TOPSRCDIR@/lw/l10n
 
 ac_add_options --enable-bootstrap
 
