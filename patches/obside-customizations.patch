@@ -47,17 +47,6 @@ diff --git a/browser/actors/ContentSearchParent.sys.mjs b/browser/actors/Content
  
      // There is a chance that by the time we receive the search message, the user
      // has switched away from the tab that triggered the search. If, based on the
-diff --git a/browser/app/nmhproxy/Cargo.toml b/browser/app/nmhproxy/Cargo.toml
---- a/browser/app/nmhproxy/Cargo.toml
-+++ b/browser/app/nmhproxy/Cargo.toml
-@@ -15,5 +15,5 @@ mozbuild = "0.1"
- mozilla-central-workspace-hack = { version = "0.1", features = ["nmhproxy"], optional = true }
- serde = { version = "1", features = ["derive", "rc"] }
- serde_json = "1.0"
--tempfile = "3"
--url = "2.4"
-+tempfile = "=3.16.0"
-+url = "=2.5.7"
 diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
 --- a/browser/app/profile/firefox.js
 +++ b/browser/app/profile/firefox.js
