@@ -6116,15 +6116,15 @@ new file mode 100644
 diff --git a/browser/modules/moz.build b/browser/modules/moz.build
 --- a/browser/modules/moz.build
 +++ b/browser/modules/moz.build
-@@ -132,6 +132,8 @@ EXTRA_JS_MODULES += [
-     "HomePage.sys.mjs",
+@@ -133,6 +133,8 @@
      "LaterRun.sys.mjs",
      "LinksCache.sys.mjs",
+     "MenuSectionLayout.sys.mjs",
 +    "ObsideHyperFetchService.sys.mjs",
 +    "ObsideUpdateCheck.sys.mjs",
-     "MenuSectionLayout.sys.mjs",
      "PageActions.sys.mjs",
      "PermissionPromptTargeting.sys.mjs",
+     "PermissionUI.sys.mjs",
 diff --git a/browser/themes/BuiltInThemeConfig.sys.mjs b/browser/themes/BuiltInThemeConfig.sys.mjs
 --- a/browser/themes/BuiltInThemeConfig.sys.mjs
 +++ b/browser/themes/BuiltInThemeConfig.sys.mjs
